@@ -16,7 +16,7 @@ Code Samples
 
 [요청 설명](https://github.com/huanghui9101/API_BITEX_COIN/wiki/%EC%9A%94%EC%B2%AD-%EC%84%A4%EB%AA%85)
 
-API Reference
+[API Reference](https://github.com/huanghui9101/API_BITEX_COIN/wiki/REST-API-Reference)
 
 오류 코드
 
