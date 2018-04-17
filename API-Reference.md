@@ -364,7 +364,7 @@ data 설명：
 
 데이터 response 예시：
 
-   {
+    {
      "rep": "market.btcusdt.trade.detail",
      "status": "ok",
      "id": "id11",
@@ -389,4 +389,4 @@ data 설명：
        },
        // more Trade Detail data here
      ]
-   }
+    }
