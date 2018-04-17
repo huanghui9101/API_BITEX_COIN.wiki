@@ -18,7 +18,7 @@ Code Samples
 
 [API Reference](https://github.com/huanghui9101/API_BITEX_COIN/wiki/REST-API-Reference)
 
-오류 코드
+[오류 코드](https://github.com/huanghui9101/API_BITEX_COIN/wiki/REST_error_code)
 
 Code Samples
 
