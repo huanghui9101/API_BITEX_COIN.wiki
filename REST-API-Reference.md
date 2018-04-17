@@ -253,7 +253,7 @@ tick 설명:
 
 요구 parameter:
 
-| parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
+| parameter명칭   | 필수여부 | 데이터유형   | 설명   | | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
 
@@ -267,6 +267,7 @@ tick 설명:
 | ch     | true | string | 데이터가 속한 channel，형식： market.$symbol.depth.$type |  |
 
 tick 설명：
+
     "tick": {
     "id": 메시지id,
     "ts": 최신 거래 완료 시간,
@@ -316,7 +317,7 @@ tick 설명：
 
 요구 parameter:
 
-| parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
+| parameter명칭   | 필수여부 | 데이터유형   | 설명   |  | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
 | size  | false  |integer| 거래 기록의 수량 획득    |  1   | [1, 2000]    |
@@ -324,7 +325,7 @@ tick 설명：
 
 응답데이터:
 
-| parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
+| parameter명칭   | 필수여부 | 데이터유형   | 설명   | | 값의 범위   |
 | -------- | ----- | ------ | --------  | ----- | ----  |
 | status   | true  | string |    |    | ok, error   |
 | ch     | true | string | 데이터가 속한 channel，형식 ： market.$symbol.trade.detail  |    |
@@ -376,13 +377,13 @@ data 설명：
 
 요구 parameter:
 
-| parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
+| parameter명칭   | 필수여부 | 데이터유형   | 설명   |  | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
 
 응답데이터:
 
-| parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
+| parameter명칭   | 필수여부 | 데이터유형   | 설명   |  값의 범위   |
 | ------ | ---- | ------ | -------  | ---  |
 | status | true | string |       | "ok" or  "error" |
 | ts     | true | number |응답 생성 시점, 단위: 1/1000sec    |     |
@@ -517,6 +518,7 @@ GET /v1/account/accounts 현재 사용자의 모든 계정 조회 (즉, account-
 요구 parameter:
 무
 응답데이터:
+
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ----- | ---- | ------ | ----- | ----  |
 | id    | true | long   | account-id |    |
@@ -525,7 +527,7 @@ GET /v1/account/accounts 현재 사용자의 모든 계정 조회 (즉, account-
 
 응답 요구 예시:
 
-/* GET /v1/account/accounts */
+    /* GET /v1/account/accounts */
 
     {
       "status": "ok",
@@ -545,7 +547,7 @@ GET /v1/hadax/account/accounts/{account-id}/balance HADAX홈페이지 지정 계
 
 요구 parameter
 
-| parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
+| parameter명칭   | 필수여부 | 데이터유형   | 설명   | | 값의 범위   |
 | ---------- | ---- | ------ | --------------- | ---- | ---- |
 | account-id | true | string | account-id，path기입,가용GET /v1/account/accounts 획득 |      |      |
 
@@ -569,7 +571,9 @@ list필드 설명
 | type     | true | string | 유형   | trade: 거래 잔액，frozen: 동결 잔액 |
 
 응답 요구 예시:
-/* GET /v1/account/accounts/{account-id}/balance */
+
+    /* GET /v1/account/accounts/{account-id}/balance */
+
     {
       "status": "ok",
       "data": {
@@ -647,18 +651,20 @@ POST /v1/hadax/order/orders/place HADAX홈페이지에서 주문
 POST /v1/order/orders/batchcancel 주문서 대량 취소
 
 요구 parameter:
+
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ---- | ---- | ---- | ----  | ---- | ---- |
 | order-ids | true | list | 취소 주문서ID 리스트 |  |1회당 50개 주문서id를 초과하지 않음|
 
 응답데이터:
+
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ----- | ----- | ------ | ----- | ----- |
 | data   | false  | map   | 주문 취소 결과 |      |
 
 응답 요구 예시:
 
-/* POST /v1/order/orders/batchcancel */
+     /* POST /v1/order/orders/batchcancel */
 
     {
       "order-ids": [
@@ -688,6 +694,7 @@ POST /v1/order/orders/batchcancel 주문서 대량 취소
 GET /v1/order/orders/{order-id} 어떤 주문서의 상세 정보 조회
 
 요구 parameter:
+
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ---- | ---- | ---- | ----  | ---- | ---- |
 | order-id | true | String | 취소 주문서ID 리스트 |  |주문서ID，path 기입|
@@ -713,7 +720,7 @@ GET /v1/order/orders/{order-id} 어떤 주문서의 상세 정보 조회
 
 응답 요구 예시:
 
-/* GET /v1/order/orders/{order-id} */
+    /* GET /v1/order/orders/{order-id} */
 
     {
       "status": "ok",
