@@ -183,8 +183,11 @@ tick 설명:
     "bids": 매수창,[price(거래 완료 가격), amount(거래 완료 량)], price에 따라 내림차순 정렬,
     "asks": 매도창,[price(거래 완료 가격), amount(거래 완료 량)], price에 따라 오름차순 정렬
   }
+
 응답 요구 예시:
+
 /* GET /market/depth?symbol=ethusdt&type=step1 */
+
 {
   "status": "ok",
   "ch": "market.btcusdt.depth.step1",
@@ -240,13 +243,16 @@ tick 설명:
 }
 
 /* GET /market/depth?symbol=ethusdt&type=not-exist */
+
 {
   "ts": 1490759358099,
   "status": "error",
   "err-code": "invalid-parameter",
   "err-msg": "invalid type"
 }
+
 GET /market/trade가 Trade Detail 데이터 획득.
+
 요구 parameter:
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
@@ -276,8 +282,11 @@ tick 설명：
       }
     ]
   }
+
 응답 요구 예시:
+
 /* GET /market/trade?symbol=ethusdt */
+
 {
   "status": "ok",
   "ch": "market.btcusdt.trade.detail",
@@ -298,6 +307,7 @@ tick 설명：
 }
 
 /* GET /market/trade?symbol=not-exist */
+
 {
   "ts": 1490759506429,
   "status": "error",
@@ -316,6 +326,7 @@ GET /market/history/trade가 최근 거래 기록 대량 획득
 
 
 응답데이터:
+
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | -------- | ----- | ------ | --------  | ----- | ----  |
 | status   | true  | string |    |    | ok, error   |
@@ -324,6 +335,7 @@ GET /market/history/trade가 최근 거래 기록 대량 획득
 | data  | true  | object | 거래 완료 기록    |    |    |
 
 data 설명：
+
   "data": {
     "id": 메시지id,
     "ts": 최신 거래 완료 시간,
@@ -337,8 +349,11 @@ data 설명：
       }
     ]
   }
+
 응답 요구 예시:
+
 /* GET /market/history/trade?symbol=ethusdt */
+
 {
     "status": "ok",
     "ch": "market.ethusdt.trade.detail",
@@ -359,13 +374,17 @@ data 설명：
         }
     ]
 }
+
 GET /market/detail가 Market Detail 24시간 거래 완료 량 데이터 획득.
+
 요구 parameter:
+
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
 | symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
 
 응답데이터:
+
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ------ | ---- | ------ | -------  | ---  |
 | status | true | string |       | "ok" or  "error" |
@@ -374,6 +393,7 @@ GET /market/detail가 Market Detail 24시간 거래 완료 량 데이터 획득.
 | ch     | true | string | 데이터가 속한 channel，형식： market.$symbol.depth.$type |  |
 
 tick 설명:
+
   "tick": {
     "id": 메시지id,
     "ts": 24시간 통계 시간,
@@ -385,8 +405,11 @@ tick 설명:
     "count": 최근 24시간 누적 거래 완료 수,
     "vol": 최근24시간 누적 거래 완료 액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
   }
+
 응답 요구 예시
+
 /* GET /market/detail?symbol=ethusdt */
+
 {
   "status": "ok",
   "ch": "market.btcusdt.detail",
@@ -405,18 +428,24 @@ tick 설명:
 }
 
 /* GET /market/detail?symbol=not-exists */
+
 {
   "ts": 1490759594752,
   "status": "error",
   "err-code": "invalid-parameter",
   "err-msg": "invalid symbol"
 }
+
 # 공공 API
+
 GET /v1/common/symbols Pro 홈페이지에서 지원하는 모든 거래쌍 및 최소 단위 조회
+
 GET /v1/hadax/common/symbols HADAX홈페이지에서 지원하는 모든 거래쌍 및 최소 단위 조회
+
 요구 parameter: (무)
 
 응답데이터:
+
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | -------------- | ---- | ------ | ----- | ---- |
 | base-currency  | true | string | 기초 코인  |      |
@@ -426,7 +455,9 @@ GET /v1/hadax/common/symbols HADAX홈페이지에서 지원하는 모든 거래�
 | symbol-partition | true | string | 거래 구역 | Main，innovation(New)，bifurcation 포크 구역  |
 
 응답 요구 예시:
+
 /* GET /v1/common/symbols */
+
 {
   "status": "ok",
   "data": [
@@ -442,13 +473,20 @@ GET /v1/hadax/common/symbols HADAX홈페이지에서 지원하는 모든 거래�
     }
   ]
 }
+
 GET /v1/common/currencys Pro홈페이지에서 지원하는 모든 코인 조회
+
 GET /v1/hadax/common/currencys HADAX 홈페이지에서 지원하는 모든 코인 조회
+
 요구 parameter:
+
 (무)
 응답데이터:
+
 currency list
+
 응답 요구 예시:
+
 /* GET /v1/common/currencys */
 {
   "status": "ok",
@@ -458,19 +496,27 @@ currency list
     "etc"
   ]
 }
+
 GET /v1/common/timestamp 시스템 현재 시간 조회
+
 요구 parameter:
+
 (무)
 응답데이터:
 시스템 시간
 응답 요구 예시
+
 /* GET /v1/common/timestamp */
+
 {
   "status": "ok",
   "data": 1494900087029
 }
-사용자 자산API
+
+# 사용자 자산API
+
 GET /v1/account/accounts 현재 사용자의 모든 계정 조회 (즉, account-id)，Pro홈페이지와 HADAX account-id 통용
+
 요구 parameter:
 무
 응답데이터:
@@ -481,7 +527,9 @@ GET /v1/account/accounts 현재 사용자의 모든 계정 조회 (즉, account-
 | type  | true | string | 계정유형  | spot：현물 계정    |
 
 응답 요구 예시:
+
 /* GET /v1/account/accounts */
+
 {
   "status": "ok",
   "data": [
@@ -612,7 +660,9 @@ POST /v1/order/orders/batchcancel 주문서 대량 취소
 | data   | false  | map   | 주문 취소 결과 |      |
 
 응답 요구 예시:
+
 /* POST /v1/order/orders/batchcancel */
+
 {
   "order-ids": [
     "1", "2", "3"
@@ -665,7 +715,9 @@ GET /v1/order/orders/{order-id} 어떤 주문서의 상세 정보 조회
 | type              | true  | string | 주문서유형   | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
+
 /* GET /v1/order/orders/{order-id} */
+
 {
   "status": "ok",
   "data": {
@@ -769,6 +821,7 @@ GET /v1/order/orders 현재 위탁, 위탁 내역 조회
 | type              | true  | string | 주문서유형  | submit-cancel： 취소 신청 제출 완료 ,buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
+
 /* GET /v1/order/orders */
 {
   "status": "ok",
@@ -825,7 +878,9 @@ GET /v1/order/matchresults 현재 거래 완료, 거래 완료 내역 조회
 | type          | true | string | 주문서유형     | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
+
 /* GET /v1/orders/matchresults */
+
 {
   "status": "ok",
   "data": [
