@@ -130,33 +130,33 @@ tick 설명:
 
 /* GET /market/detail/merged?symbol=ethusdt */
 
-{
-"status":"ok",
-"ch":"market.ethusdt.detail.merged",
-"ts":1499225276950,
-"tick":{
-  "id":1499225271,
-  "ts":1499225271000,
-  "close":1885.0000,
-  "open":1960.0000,
-  "high":1985.0000,
-  "low":1856.0000,
-  "amount":81486.2926,
-  "count":42122,
-  "vol":157052744.85708200,
-  "ask":[1885.0000,21.8804],
-  "bid":[1884.0000,1.6702]
-  }
-}
+    {
+    "status":"ok",
+    "ch":"market.ethusdt.detail.merged",
+    "ts":1499225276950,
+    "tick":{
+      "id":1499225271,
+      "ts":1499225271000,
+      "close":1885.0000,
+      "open":1960.0000,
+      "high":1985.0000,
+      "low":1856.0000,
+      "amount":81486.2926,
+      "count":42122,
+      "vol":157052744.85708200,
+      "ask":[1885.0000,21.8804],
+      "bid":[1884.0000,1.6702]
+      }
+    }
 
 /* GET /market/detail/merged?symbol=not-exist */
 
-{
-  "ts": 1490758171271,
-  "status": "error",
-  "err-code": "invalid-parameter",
-  "err-msg": "invalid symbol"
-}
+    {
+      "ts": 1490758171271,
+      "status": "error",
+      "err-code": "invalid-parameter",
+      "err-msg": "invalid symbol"
+    }
 
 GET /market/depth가 Market Depth 데이터 획득.
 
@@ -176,13 +176,13 @@ GET /market/depth가 Market Depth 데이터 획득.
 | tick   | true | object | Depth 데이터    |     |
 | ch     | true | string | 데이터가 속한 channel，형식： market.$symbol.depth.$type |  |
 
-tick 설명:
-  "tick": {
-    "id": 메시지id,
-    "ts": 메시지 생성 시간, 단위:1/1000sec,
-    "bids": 매수창,[price(거래 완료 가격), amount(거래 완료 량)], price에 따라 내림차순 정렬,
-    "asks": 매도창,[price(거래 완료 가격), amount(거래 완료 량)], price에 따라 오름차순 정렬
-  }
+    tick 설명:
+      "tick": {
+        "id": 메시지id,
+        "ts": 메시지 생성 시간, 단위:1/1000sec,
+        "bids": 매수창,[price(거래 완료 가격), amount(거래 완료 량)], price에 따라 내림차순 정렬,
+        "asks": 매도창,[price(거래 완료 가격), amount(거래 완료 량)], price에 따라 오름차순 정렬
+      }
 
 응답 요구 예시:
 
