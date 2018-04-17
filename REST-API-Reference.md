@@ -24,75 +24,75 @@ GET /market/history/kline 은 k라인 데이터 획득.
 
 data 설명:
 
-  "data": [
-{
-    "id": K라인id,
-    "amount": 거래 완료 량,
-    "count": 거래 완료 수,
-    "open": 시가,
-"close": 종가, K라인이 제일 늦은 시간일 때, 최신 거래 완료 가격.
-"low": 최저가,
-    "high": 최고가,
-    "vol": 거래 완료 액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
-  }
-]
+	"data": [
+		{
+		    "id": K라인id,
+		    "amount": 거래 완료 량,
+		    "count": 거래 완료 수,
+		    "open": 시가,
+		"close": 종가, K라인이 제일 늦은 시간일 때, 최신 거래 완료 가격.
+		"low": 최저가,
+		    "high": 최고가,
+		    "vol": 거래 완료 액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
+		  }
+		]
 
 응답 요구 예시:
 
 /* GET /market/history/kline?period=1day&size=200&symbol=btcusdt */
 
-{
-  "status": "ok",
-  "ch": "market.btcusdt.kline.1day",
-  "ts": 1499223904680,
-  "data": [
-{
-    "id": 1499184000,
-    "amount": 37593.0266,
-    "count": 0,
-    "open": 1935.2000,
-    "close": 1879.0000,
-    "low": 1856.0000,
-    "high": 1940.0000,
-    "vol": 71031537.97866500
-  },
-// more data here
-]
-}
+		{
+		  "status": "ok",
+		  "ch": "market.btcusdt.kline.1day",
+		  "ts": 1499223904680,
+		  "data": [
+		{
+		    "id": 1499184000,
+		    "amount": 37593.0266,
+		    "count": 0,
+		    "open": 1935.2000,
+		    "close": 1879.0000,
+		    "low": 1856.0000,
+		    "high": 1940.0000,
+		    "vol": 71031537.97866500
+		  },
+		// more data here
+		]
+		}
 
 
 /* GET /market/history/kline?period=not-exist&size=200&symbol=ethusdt */
 
-{
+              {
 
-  "ts": 1490758171271,
-  "status": "error",
-  "err-code": "invalid-parameter",
-  "err-msg": "invalid period"
+		  "ts": 1490758171271,
+		  "status": "error",
+		  "err-code": "invalid-parameter",
+		  "err-msg": "invalid period"
 
-}
+		}
 
 /* GET /market/history/kline?period=1day&size=not-exist&symbol=ethusdt */
 
-{
+		{
 
-  "ts": 1490758221221,
-  "status": "error",
-  "err-code": "bad-request",
-  "err-msg": "invalid size, valid range: [1,2000]"
+		  "ts": 1490758221221,
+		  "status": "error",
+		  "err-code": "bad-request",
+		  "err-msg": "invalid size, valid range: [1,2000]"
 
-}
+		}
 
 /* GET /market/history/kline?period=1day&size=200&symbol=not-exist */
 
-{
+		{
 
-  "ts": 1490758171271,
-  "status": "error",
-  "err-code": "invalid-parameter",
-  "err-msg": "invalid symbol"
+		  "ts": 1490758171271,
+		  "status": "error",
+		  "err-code": "invalid-parameter",
+		  "err-msg": "invalid symbol"
 
-}
+		}
 
 GET /market/detail/merged취합 시세 획득. (Ticker)
 
@@ -113,18 +113,18 @@ GET /market/detail/merged취합 시세 획득. (Ticker)
 
 tick 설명:
 
-  "tick": {
-    "id": K라인id,
-    "amount": 거래 완료 량,
-    "count": 거래 완료 수,
-    "open": 시가,
-    "close": 종가, K라인이 제일 늦은 시간일 때, 최신 거래 완료 가격.
-    "low": 최저가,
-    "high": 최고가,
-    "vol": 거래 완료 액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
-    "bid": [1매수가, 1매수량],
-    "ask": [1 매도가, 1매도량]
-  }
+          "tick": {
+            "id": K라인id,
+            "amount": 거래 완료 량,
+            "count": 거래 완료 수,
+            "open": 시가,
+            "close": 종가, K라인이 제일 늦은 시간일 때, 최신 거래 완료 가격.
+            "low": 최저가,
+            "high": 최고가,
+            "vol": 거래 완료 액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
+            "bid": [1매수가, 1매수량],
+            "ask": [1 매도가, 1매도량]
+          }
 
 응답 요구 예시:
 
