@@ -6,12 +6,12 @@ HADAX 홈페이지의 거래 시스템에 신속하게 접근하고
 
 | 접속 주소 | 활용 홈페이지 | 활용 기능 | 활용 거래쌍 |
 |----|----|----|----|
-| https://api.huobipro.com/market|후오비 PRO, 후오비 코리아  |    시세    | 모든 후오비 PRO, 후오비 코리아 거래의 거래쌍  |
-| https://api.huobipro.com/v1|후오비 PRO, 후오비 코리아  |   거래     | 위와 같음  |
+| https://api.huobipro.com/market|후오비 프로, 후오비 코리아  |    시세    | 모든 후오비 프로, 후오비 코리아 거래의 거래쌍  |
+| https://api.huobipro.com/v1|후오비 프로, 후오비 코리아  |   거래     | 위와 같음  |
 | https://api.hadax.com/market|HADAX hadax.com  |   시세     | 모든 HADAX 거래의 거래쌍  |
-| https://api.hadax.com/v1|후오비 HADAX hadax.com  |   거래     | 위와 같음  |
+| https://api.hadax.com/v1|후오비 HADAX hadax.com  |   거래     | 상동  |
 
-API를 통해 아래 기능을 실현할 수 있다.
+API를 통해 아래 기능을 구현할 수 있다.
 
 * 시장 시세 정보 조회 （K라인, 누적, 실시간 거래 완료, 24 시간 시세）
 * 계정 자산 정보 조회
