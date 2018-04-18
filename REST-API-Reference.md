@@ -485,7 +485,8 @@ currency list
 
 응답 요구 예시:
 
-/* GET /v1/common/currencys */
+    /* GET /v1/common/currencys */
+    
     {
       "status": "ok",
       "data": [
