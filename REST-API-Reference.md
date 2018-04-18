@@ -12,7 +12,7 @@
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ------------ | ----- | ------ | ----- | ----- | ------- |
-| symbol       | true  | string | 거래쌍  |  | btcusdt, bchbtc, rcneth ...   |
+| symbol       | true  | string | 심볼  |  | btcusdt, bchbtc, rcneth ...   |
 | period       | true  | string | K라인유형|    | 1min, 5min, 15min, 30min, 60min, 1day, 1mon, 1week, 1year |
 | size | false | integer | 얻은 수량 | 150 | [1,2000] |
 
@@ -98,7 +98,7 @@ data 설명:
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ------------ | ----- | ------ | -----  |  ----------- |
-| symbol    | true  | string | 거래쌍    | btcusdt, bchbtc, rcneth ...|
+| symbol    | true  | string | 심볼    | btcusdt, bchbtc, rcneth ...|
 
 응답 데이터：
 
@@ -162,7 +162,7 @@ tick 설명:
 
  | parameter명칭 | 필수여부 | 데이터유형 | 설명 |  | 값의 범위 |
  | ------  | ----- | ------ | ------  | ----- | ----- | 
- | symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
+ | symbol     | true  | string | 심볼    |       | btcusdt, bchbtc, rcneth ... |
  | type    | true  | string | Depth 유형     |       | step0, step1, step2, step3, step4, step5（merge depth 0-5）；step0时，not merge depth |
 
 사용자가"合并深度" 선택 시, 반드시 호가 최소 단위 내의 시장 주문을 해야 合并표시됨. 合并深度는 표시 형식만 변경할 뿐, 실제 거래 완료 가격은 변하지 않음.
@@ -255,7 +255,7 @@ tick 설명:
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
+| symbol     | true  | string | 심볼    |       | btcusdt, bchbtc, rcneth ... |
 
 응답데이터:
 
@@ -319,7 +319,7 @@ tick 설명：
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   |  | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
+| symbol     | true  | string | 심볼    |       | btcusdt, bchbtc, rcneth ... |
 | size  | false  |integer| 거래 기록의 수량 획득    |  1   | [1, 2000]    |
 
 
@@ -379,7 +379,7 @@ data 설명：
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   |  | 값의 범위   |
 | ------  | ----- | ------ | ------  | ----- | -------  |
-| symbol     | true  | string | 거래쌍    |       | btcusdt, bchbtc, rcneth ... |
+| symbol     | true  | string | 심볼    |       | btcusdt, bchbtc, rcneth ... |
 
 응답데이터:
 
@@ -438,7 +438,7 @@ tick 설명:
 
 **GET /v1/common/symbols Pro 홈페이지에서 지원하는 모든 페어거래 및 최소 단위 조회**
 
-**GET /v1/hadax/common/symbols HADAX홈페이지에서 지원하는 모든 거래쌍 및 최소 단위 조회**
+**GET /v1/hadax/common/symbols HADAX홈페이지에서 지원하는 모든 심볼(페어거래) 및 최소 단위 조회**
 
 요구 parameter: (무)
 
@@ -765,7 +765,7 @@ GET /v1/order/orders/{order-id}/matchresults 어떤 주문서의 거래 완료 �
 | order-id      | true | long   | 주문서 ID   |      |
 | price         | true | string | 거래 완료 가격  |    |
 | source        | true | string | 주문서출처  | api      |
-| symbol        | true | string | 거래쌍   | btcusdt, bchbtc, rcneth ...  |
+| symbol        | true | string | 심볼   | btcusdt, bchbtc, rcneth ...  |
 | type          | true | string | 주문서유형   | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
@@ -796,7 +796,7 @@ GET /v1/order/orders 현재 위탁, 위탁 내역 조회
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ---------- | ----- | ------ | ------  | ---- | ----  |
-| symbol    | true  | string | 거래쌍      |      |btcusdt, bchbtc, rcneth ...  |
+| symbol    | true  | string | 심볼      |      |btcusdt, bchbtc, rcneth ...  |
 | types      | false | string | 조회한 주문서 유형 조합, ','을 사용해 분할한다.  |      | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 | start-date | false | string | 조회 시작 일자 형식은 yyyy-mm-dd |      |      |
 | end-date   | false | string | 조회 종료 일자 형식은 yyyy-mm-dd |      |    |
@@ -821,7 +821,7 @@ GET /v1/order/orders 현재 위탁, 위탁 내역 조회
 | price             | true  | string | 주문서 가격  |    |
 | source            | true  | string | 주문서출처  | api  |
 | state             | true  | string | 주문서상태    | pre-submitted 제출 준비, submitting , submitted 제출 완료, partial-filled 부분 거래 완료, partial-canceled 부분 거래 완료 취소, filled 거래 완료 완성, canceled 취소 완료 |
-| symbol            | true  | string | 거래쌍    | btcusdt, bchbtc, rcneth ... |
+| symbol            | true  | string | 심볼    | btcusdt, bchbtc, rcneth ... |
 | type              | true  | string | 주문서유형  | submit-cancel： 취소 신청 제출 완료 ,buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
@@ -858,7 +858,7 @@ GET /v1/order/matchresults 현재 거래 완료, 거래 완료 내역 조회
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ---------- | ----- | ------ | ------ | ---- | ----------- |
-| symbol     | true  | string | 거래쌍  | btcusdt, bchbtc, rcneth ... |    |
+| symbol     | true  | string | 심볼  | btcusdt, bchbtc, rcneth ... |    |
 | types      | false | string | 조회한 주문서 유형 조합, ','을 사용해 분할한다.   |      | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 | start-date | false | string | 조회 시작 일자 형식은 yyyy-mm-dd |      |   |
 | end-date   | false | string | 조회 종료 일자 형식은 yyyy-mm-dd |      |     |
@@ -878,7 +878,7 @@ GET /v1/order/matchresults 현재 거래 완료, 거래 완료 내역 조회
 | order-id      | true | long   | order ID    |    |
 | price         | true | string | 거래 완료     |    |
 | source        | true | string | 주문서출처     | api   |
-| symbol        | true | string | 거래쌍     | btcusdt, bchbtc, rcneth ...  |
+| symbol        | true | string | 심볼     | btcusdt, bchbtc, rcneth ...  |
 | type          | true | string | 주문서유형     | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
@@ -913,7 +913,7 @@ POST /v1/dw/transfer-out/margin 차대 계정을 현물 계정으로 보내기
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ----- | ----- | ------ | ----- | ---- | -------- |
-| symbol | true  | string | 거래쌍   |      |      |
+| symbol | true  | string | 심볼   |      |      |
 | currency  | true  | string | 코인 |      |    |
 | amount      | true | string | 금액    |      |    |
 
@@ -992,7 +992,7 @@ GET /v1/margin/loan-orders 차대 주문서
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ----- | ----- | ------ |  -------  | ---- |  ----  |
-| symbol | true | string | 거래쌍  |  |  |
+| symbol | true | string | 심볼  |  |  |
 | start-date | false | string | 조회 시작 일자 형식은 yyyy-mm-dd  |     |    |
 | end-date | false | string | 조회 종료 일자 형식은 yyyy-mm-dd  |    |    |
 | states | false | string | 상태 |     |   |
@@ -1007,7 +1007,7 @@ GET /v1/margin/loan-orders 차대 주문서
 |   id  |  true  |  long  |  주문서 번호 | |
 |   user-id  |  true  |  long  | 사용자 ID | |
 |   account-id  |  true  |  long  |  계정ID | |
-|   symbol  |  true  |  string  |  거래쌍 | |
+|   symbol  |  true  |  string  |  심볼 | |
 |   currency  |  true  |  string  |  코인 | |
 | loan-amount | true |string | 차대 원금 총액 | |
 | loan-balance | true | string | 원금 미 반환 | |
@@ -1050,13 +1050,13 @@ GET /v1/margin/accounts/balance 대차 계정 상세 정보
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ----- | ----- | ------ |  -------  | ---- |  ----  |
-| symbol | true | string | 거래쌍  |  |  |
+| symbol | true | string | 심볼  |  |  |
 
 응답데이터:
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 |-----|-----|-----|-----|------|
-| symbol  |  true  |  string  |  거래쌍 | |
+| symbol  |  true  |  string  |  심볼 | |
 | state  |  true  |  string  |  계정상태 |working,fl-sys,fl-mgt,fl-end |
 | risk-rate | true | object | 리스크율 | |
 | fl-price | true | string | 적자 가격(爆仓价) | |
