@@ -165,7 +165,7 @@ tick 설명:
  | symbol     | true  | string | 심볼    |       | btcusdt, bchbtc, rcneth ... |
  | type    | true  | string | Depth 유형     |       | step0, step1, step2, step3, step4, step5（merge depth 0-5）；step0时，not merge depth |
 
-사용자가"合并深度" 선택 시, 반드시 호가 최소 단위 내의 시장 주문을 해야 合并표시됨. 合并深度는 표시 형식만 변경할 뿐, 실제 거래 완료 가격은 변하지 않음.
+사용자가"누적" 선택 시, 반드시 호가 최소 단위 내의 시장 주문을 해야 누적됨. 누적은 표시 형식만 변경할 뿐, 실제 거래 완료 가격은 변하지 않음.
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ------ | ---- | ------ | -------  | ---  |
