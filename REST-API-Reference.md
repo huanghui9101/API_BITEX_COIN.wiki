@@ -2,13 +2,13 @@
 
 `header의user agent는 반드시 'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36'로 설정.`
 
-`symbol 규칙: 기초 코인+가격표시코인. 예)BTC/USDT，symbol은btcusdt；ETH/BTC， symbol은ethbtc。이러한 방식으로 유추한다.`
+`symbol 규칙: 기초 코인+가격표시코인. 예)BTC/USDT，symbol은 btcusdt；ETH/BTC， symbol은 ethbtc。이러한 방식을 사용한다.`
 
-## 시세API
+## 시세 API
 
 **GET /market/history/kline 은 k라인 데이터 획득.**
 
-요구parameter:
+요구 parameter:
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ------------ | ----- | ------ | ----- | ----- | ------- |
@@ -100,7 +100,7 @@ data 설명:
 | ------------ | ----- | ------ | -----  |  ----------- |
 | symbol    | true  | string | 거래쌍    | btcusdt, bchbtc, rcneth ...|
 
-응답데이터：
+응답 데이터：
 
 | parameter명칭   | 필수여부 | 데이터유형   | 설명   | 값의 범위   |
 | ------ | ---- | ------ | -------  | ----  |
@@ -113,13 +113,13 @@ tick 설명:
 
     "tick": {
         "id": K라인id,
-        "amount": 거래 완료 량,
-        "count": 거래 완료 수,
+        "amount": 거래 완료양,
+        "count": 거래 완료수,
         "open": 시가,
         "close": 종가, K라인이 제일 늦은 시간일 때, 최신 거래 완료 가격.
         "low": 최저가,
         "high": 최고가,
-        "vol": 거래 완료 액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
+        "vol": 거래 완료액, 즉 sum(매 거래 완료 가격 * 해당 거래 완료 량)
         "bid": [1매수가, 1매수량],
         "ask": [1 매도가, 1매도량]
     }
@@ -436,7 +436,7 @@ tick 설명:
 
 **# 공공 API**
 
-**GET /v1/common/symbols Pro 홈페이지에서 지원하는 모든 거래쌍 및 최소 단위 조회**
+**GET /v1/common/symbols Pro 홈페이지에서 지원하는 모든 페어거래 및 최소 단위 조회**
 
 **GET /v1/hadax/common/symbols HADAX홈페이지에서 지원하는 모든 거래쌍 및 최소 단위 조회**
 
@@ -630,7 +630,7 @@ POST /v1/hadax/order/orders/place HADAX홈페이지에서 주문
 | amount     | true  | string | 지정가 단일 테이블 주문 수량, 시장가 매수할 때 얼마를 매수했다고 표시하는지, 시장가 매도할 때 얼마의 코인을 매도했다고 표시하는지 |   |   |
 | price      | false | string | 주문 가격, 시장가 테이블 해당 parameter전달 하지 않는다.   |      |       |
 | source     | false | string | 주문서 출처    | api，만약 차대 자산을 사용해 거래하면, 'margin-api'을 기입해 주세요 |    |
-| symbol     | true  | string | 거래쌍   |      | btcusdt, bchbtc, rcneth ...   |
+| symbol     | true  | string | 페어거래   |      | btcusdt, bchbtc, rcneth ...   |
 | type       | true  | string | 주문서 유형    |    | buy-market：시장가로 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit지정가 매도 |
 
 응답데이터:
@@ -715,7 +715,7 @@ GET /v1/order/orders/{order-id} 어떤 주문서의 상세 정보 조회
 | price             | true  | string | 주문서 가격       |     |
 | source            | true  | string | 주문서 출처   | api |
 | state             | true  | string | 주문서상태   | pre-submitted 제출 준비, submitting , submitted 제출 완료, partial-filled 부분 거래 완료, partial-canceled 부분 거래 완료 취소, filled 거래 완료 완성, canceled 취소 완료 |
-| symbol            | true  | string | 거래쌍   | btcusdt, bchbtc, rcneth ... |
+| symbol            | true  | string | 페어거래   | btcusdt, bchbtc, rcneth ... |
 | type              | true  | string | 주문서유형   | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
@@ -903,7 +903,7 @@ GET /v1/order/matchresults 현재 거래 완료, 거래 완료 내역 조회
       ]
     }
 차대 거래API （중요：만약 차대 자산으로 거래를 했다면, 주문 인터페이스 /v1/order/orders/place에서 요구 parametersource 에 'margin-api' 기입）
-현재는 USDT 거래 구역과 BTC 구역에만 거래쌍을 지원
+현재는 USDT와 BTC만 페어거래를 지원
 
 POST /v1/dw/transfer-in/margin 현물 계정을 차대 계정으로 받기
 
@@ -943,7 +943,7 @@ POST /v1/margin/orders 대차 신청
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ----- | ----- | ------ |  --------------- | ---- | -------- |
-| symbol | true  | string | 거래쌍   |      |      |
+| symbol | true  | string | 페어거래   |      |      |
 | currency  | true  | string | 코인 |      |    |
 | amount  | true | string | 금액       |      |   |
 
