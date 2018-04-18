@@ -630,7 +630,7 @@ POST /v1/hadax/order/orders/place HADAX홈페이지에서 주문
 | amount     | true  | string | 지정가 단일 테이블 주문 수량, 시장가 매수할 때 얼마를 매수했다고 표시하는지, 시장가 매도할 때 얼마의 코인을 매도했다고 표시하는지 |   |   |
 | price      | false | string | 주문 가격, 시장가 테이블 해당 parameter전달 하지 않는다.   |      |       |
 | source     | false | string | 주문서 출처    | api，만약 차대 자산을 사용해 거래하면, 'margin-api'을 기입해 주세요 |    |
-| symbol     | true  | string | 페어거래 심볼   |      | btcusdt, bchbtc, rcneth ...   |
+| symbol     | true  | string | 심볼   |      | btcusdt, bchbtc, rcneth ...   |
 | type       | true  | string | 주문서 유형    |    | buy-market：시장가로 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit지정가 매도 |
 
 응답데이터:
@@ -715,7 +715,7 @@ GET /v1/order/orders/{order-id} 어떤 주문서의 상세 정보 조회
 | price             | true  | string | 주문서 가격       |     |
 | source            | true  | string | 주문서 출처   | api |
 | state             | true  | string | 주문서상태   | pre-submitted 제출 준비, submitting , submitted 제출 완료, partial-filled 부분 거래 완료, partial-canceled 부분 거래 완료 취소, filled 거래 완료 완성, canceled 취소 완료 |
-| symbol            | true  | string | 페어거래 심볼   | btcusdt, bchbtc, rcneth ... |
+| symbol            | true  | string | 심볼   | btcusdt, bchbtc, rcneth ... |
 | type              | true  | string | 주문서유형   | buy-market：시장가 매수, sell-market：시장가 매도, buy-limit：지정가 매수, sell-limit：지정가 매도 |
 
 응답 요구 예시:
@@ -943,7 +943,7 @@ POST /v1/margin/orders 대차 신청
 
 | parameter명칭 | 필수여부  | 유형     | 설명  |기본값   | 값의 범위 |
 | ----- | ----- | ------ |  --------------- | ---- | -------- |
-| symbol | true  | string | 페어거래 심볼   |      |      |
+| symbol | true  | string | 심볼   |      |      |
 | currency  | true  | string | 코인 |      |    |
 | amount  | true | string | 금액       |      |   |
 
