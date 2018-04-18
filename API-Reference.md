@@ -1,7 +1,7 @@
 # API Reference
 ## K 라인 데이터 구독 market.$symbol.K 라인.$period
 
-WebSocket API과의 연결을 성공적으로 설치한 후， Server로 아래 형식의
+WebSocket API와 성공적으로 연결한 후， Server로 아래 형식의
 
 데이터를 발송하여 데이터를 구독한다.
 
@@ -58,7 +58,7 @@ tick 설명
         "amount": 거래완료량
         "count": 거래완료획수
         "open": 시가
-        "close": 종가 K 라인이 가장 늦은 선일 경우 최신 거래완료가격이다. 
+        "close": 종가 K 라인이 가장 늦은 선일 경우 최신 거래완료 가격. 
         "low": 최저가
         "high": 최고가
         "vol": 거래액, 즉 sum(매 거래완료가격 * 해당 거래완료량)
@@ -338,7 +338,7 @@ data 설명：
           "id":        메시지ID,
           "price":       거래 완료 가격
           "time":       거래 완료 시간
-          "amount":    거래 완료 량
+          "amount":    거래 완료양
           "direction":   거래 방향
           "tradeId":    거래ID
           "ts":        타임스탬프
