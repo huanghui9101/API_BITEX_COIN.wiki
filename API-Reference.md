@@ -73,7 +73,7 @@ tick 설명:
       "id": "id2"
     }
 
-구독 실패하여 데이터 response 예시
+구독 실패하여 데이터 response 예시:
 
     {
       "id": "id2",
